@@ -326,6 +326,7 @@ impl TestHarness {
         };
 
         let kbs_config = KbsConfig {
+            external_resource_routes: Default::default(),
             attestation_token: AttestationTokenVerifierConfig {
                 trusted_certs_paths: vec![],
                 insecure_header_jwk: true,

@@ -11,6 +11,7 @@ use config::{Config, File};
 use const_format::concatcp;
 use key_value_storage::{KeyValueStorageType, StorageBackendConfig};
 use serde::Deserialize;
+use std::collections::BTreeMap;
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use strum::AsRefStr;
@@ -176,6 +177,11 @@ pub struct KbsConfig {
 
     #[serde(default)]
     pub plugins: Vec<PluginsConfig>,
+
+    /// External backend by repository and resource type. The original
+    /// resource endpoint still performs attestation, policy and encryption.
+    #[serde(default)]
+    pub external_resource_routes: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 /// The commit ref of the config documentation in the Trustee repository
@@ -393,6 +399,7 @@ mod tests {
                 redis: None,
             },
         },
+        external_resource_routes: Default::default(),
         session_storage_type: None,
         plugins: vec![PluginsConfig::Sample(SampleConfig {
             item: "value1".into(),
@@ -446,6 +453,7 @@ mod tests {
                 redis: None,
             },
         },
+        external_resource_routes: Default::default(),
         session_storage_type: None,
         plugins: Vec::new(),
     })]
@@ -498,6 +506,7 @@ mod tests {
                 redis: None,
             },
         },
+        external_resource_routes: Default::default(),
         session_storage_type: None,
         plugins: vec![PluginsConfig::Sample(SampleConfig {
             item: "value1".into(),
@@ -539,6 +548,7 @@ mod tests {
                 redis: None,
             },
         },
+        external_resource_routes: Default::default(),
         session_storage_type: Some(KeyValueStorageType::Memory),
         plugins: Vec::new(),
     })]
@@ -583,6 +593,7 @@ mod tests {
                 redis: None,
             },
         },
+        external_resource_routes: Default::default(),
         session_storage_type: Some(KeyValueStorageType::Memory),
         plugins: Vec::new(),
     })]
@@ -617,6 +628,7 @@ mod tests {
         },
         admin: AdminConfig::DenyAll {},
         storage_backend: StorageBackendConfig::default(),
+        external_resource_routes: Default::default(),
         session_storage_type: Some(KeyValueStorageType::Memory),
         plugins: Vec::new(),
     })]
@@ -642,6 +654,7 @@ mod tests {
         },
         admin: AdminConfig::DenyAll {},
         storage_backend: StorageBackendConfig::default(),
+        external_resource_routes: Default::default(),
         session_storage_type: None,
         plugins: Vec::new(),
     })]
@@ -673,6 +686,7 @@ mod tests {
         },
         admin: AdminConfig::DenyAll {},
         storage_backend: StorageBackendConfig::default(),
+        external_resource_routes: Default::default(),
         session_storage_type: None,
         plugins: Vec::new(),
     })]
@@ -716,6 +730,7 @@ mod tests {
                 redis: None,
             },
         },
+        external_resource_routes: Default::default(),
         session_storage_type: None,
         plugins: vec![
             PluginsConfig::ResourceStorage(RepositoryConfig::KvStorage),
